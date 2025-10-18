@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Us</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#0b74de; --text:#0b2540;
+    }
+    body{
+      margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#eef3fb 0%,var(--bg) 100%); color:var(--text);
+    }
+    .container{
+      max-width:960px; margin:48px auto; padding:24px;
+      display:grid; gap:24px; grid-template-columns:1fr 360px;
+    }
+    @media (max-width:880px){ .container{ grid-template-columns:1fr; padding:16px; } }
+    .card{
+      background:var(--card); border-radius:10px; box-shadow:0 6px 20px rgba(15,30,50,0.06);
+      padding:20px;
+    }
+    h1{ margin:0 0 8px 0; font-size:1.6rem; }
+    p.lead{ margin:0 0 16px 0; color:#475569; }
+    form{ display:flex; flex-direction:column; gap:12px; }
+    label{ font-size:.9rem; color:#243445; }
+    input[type="text"], input[type="email"], textarea, select{
+      width:100%; padding:10px 12px; border:1px solid #e3e7ee; border-radius:8px; font-size:1rem;
+      background:#fff; color:var(--text);
+    }
+    textarea{ min-height:140px; resize:vertical; }
+    .row{ display:flex; gap:12px; }
+    .row .col{ flex:1; }
+    .actions{ display:flex; gap:8px; align-items:center; margin-top:6px; }
+    button{
+      background:var(--accent); color:#fff; border:0; padding:10px 16px; border-radius:8px; cursor:pointer;
+      font-weight:600;
+    }
+    button.secondary{ background:#eef3fb; color:var(--accent); border:1px solid #d6e6fb; }
+    .info{ font-size:.95rem; display:flex; flex-direction:column; gap:12px; }
+    .contact-item{ display:flex; gap:12px; align-items:flex-start; }
+    .contact-item b{ min-width:90px; display:inline-block; color:#0b3a66; }
+    .map{
+      height:220px; border-radius:8px; overflow:hidden; background:#e9eef8; display:flex;align-items:center;justify-content:center;
+      color:#6b7b99; font-size:.95rem;
+    }
+    .note{ font-size:.85rem; color:#556170; }
+    .success{ background:#e6f8ef; border-left:4px solid #2db36a; padding:10px 12px; color:#0b3a2b; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <section class="card" aria-labelledby="contact-heading">
+      <h1 id="contact-heading">Contact Us</h1>
+      <p class="lead">Send us a message and we'll get back to you within 1-2 business days.</p>
+
+      <form id="contactForm" novalidate>
+        <div class="row">
+          <div class="col">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required placeholder="Your full name" />
+          </div>
+          <div class="col">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text" placeholder="Reason for contact (optional)" />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required placeholder="Write your message here"></textarea>
+
+        <div class="row">
+          <div class="col">
+            <label for="reason">Reason</label>
+            <select id="reason" name="reason">
+              <option value="">Select a reason</option>
+              <option>Support</option>
+              <option>Sales</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col">
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="text" inputmode="tel" placeholder="(555) 555-5555" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Send message</button>
+          <button type="reset" class="secondary">Reset</button>
+          <span class="note" aria-live="polite" id="formStatus"></span>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card info" aria-label="Contact details">
+      <div>
+        <div class="contact-item"><b>Address</b><div>123 Main St.<br/>Suite 400<br/>City, State ZIP</div></div>
+        <div class="contact-item"><b>Phone</b><div>(555) 555-1234</div></div>
+        <div class="contact-item"><b>Email</b><div>hello@example.com</div></div>
+      </div>
+
+      <div class="map" aria-hidden="false">Map placeholder (embed your map here)</div>
+
+      <div class="note">Business hours: Mon–Fri, 9:00 AM — 5:00 PM</div>
+    </aside>
+  </main>
+
+  <script>
+    // Simple client-side handling demo — replace with real submit to your backend or third-party service.
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        status.textContent = 'Please fill required fields.';
+        status.className = '';
+        return;
+      }
+
+      // Simulate sending
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      status.textContent = '';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send message';
+        status.textContent = 'Message sent. Thank you!';
+        status.className = 'success';
+        form.reset();
+      }, 900);
+    });
+  </script>
+</body>
+</html>
